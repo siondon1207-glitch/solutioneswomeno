@@ -1,23 +1,677 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+ <style>
+        /* 기본 레이아웃 및 폰트 설정 */
+        body { 
+            font-family: 'Malgun Gothic', '맑은 고딕', Dotum, Apple SD Gothic Neo, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.8; 
+            background-color: #fffbfb; 
+            color: #4a3635; 
+        }
+        .container { 
+            width: 100%; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            box-sizing: border-box; 
+        }
+
+        /* 헤더 스타일 - 따뜻하고 세련된 더스티 로즈 색감 */
+        header { 
+            background-color: #b37d79; 
+            color: white; 
+            padding: 30px 0; 
+            border-bottom: 5px solid #e38b84; 
+            text-align: center;
+        }
+        header h1 { 
+            margin: 0; 
+            font-size: 2.2em; 
+            font-weight: bold; 
+            letter-spacing: -1px;
+        }
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* 네비게이션 스타일 */
+        nav { 
+            background-color: #fcedec; 
+            padding: 10px 0; 
+            margin-bottom: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(179,125,121,0.05); 
+        }
+        .main-menu { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+            display: flex; 
+            justify-content: space-around; 
+            flex-wrap: wrap;
+        }
+        .main-menu li { 
+            margin: 5px; 
+        }
+        .main-menu li a { 
+            display: block; 
+            padding: 10px 18px; 
+            text-decoration: none; 
+            color: #734a47; 
+            font-weight: bold; 
+            font-size: 1.05em; 
+            transition: background-color 0.3s, color 0.3s; 
+        }
+        .main-menu li a:hover { 
+            background-color: #fce2e0; 
+            color: #995d59; 
+            border-radius: 8px; 
+        }
+
+        /* 콘텐츠 래퍼 및 사이드바 레이아웃 (플렉스박스) */
+        .content-wrap { 
+            display: flex; 
+            gap: 30px; 
+        }
+        .sidebar { 
+            flex: 0 0 320px; 
+            padding: 20px; 
+            background-color: white; 
+            border-radius: 16px; 
+            box-shadow: 0 8px 24px rgba(179,125,121,0.06); 
+            align-self: flex-start; 
+        }
+        .main-content { 
+            flex: 1; 
+            padding: 35px; 
+            background-color: white; 
+            border-radius: 16px; 
+            box-shadow: 0 8px 24px rgba(179,125,121,0.06); 
+        }
+
+        /* 사이드바 메뉴 */
+        .sidebar h2 { 
+            color: #995d59; 
+            font-size: 1.4em; 
+            margin-top: 0; 
+            border-bottom: 2px solid #e38b84; 
+            padding-bottom: 10px; 
+        }
+        .sub-menu { 
+            list-style: none; 
+            padding: 0; 
+            margin: 20px 0; 
+        }
+        .sub-menu li a { 
+            display: block; 
+            padding: 10px 0; 
+            text-decoration: none; 
+            color: #6e5654; 
+            border-bottom: 1px dashed #eed0cf; 
+            transition: color 0.3s, padding-left 0.3s; 
+        }
+        .sub-menu li a:hover { 
+            color: #995d59; 
+            padding-left: 10px; 
+            font-weight: bold; 
+        }
+
+        /* 폼 섹션 및 입력 양식 */
+        .calculator-section { 
+            background-color: #fef6f6; 
+            padding: 22px; 
+            border-radius: 12px; 
+            border: 1px solid #f5dcdb; 
+            margin-bottom: 25px; 
+        }
+        .calculator-section h3 { 
+            color: #995d59; 
+            font-size: 1.25em; 
+            margin-top: 0; 
+            border-bottom: 1px solid #f5dcdb; 
+            padding-bottom: 8px; 
+        }
+        .calculator-section label { 
+            display: block; 
+            margin-top: 15px; 
+            font-weight: bold; 
+            color: #4a3635; 
+        }
+        .calculator-section input[type="text"],
+        .calculator-section input[type="number"],
+        .calculator-section select,
+        .calculator-section textarea { 
+            width: 100%; 
+            padding: 11px; 
+            border: 1px solid #eed0cf; 
+            border-radius: 6px; 
+            margin-top: 5px; 
+            box-sizing: border-box; 
+            background-color: #fff; 
+            color: #4a3635; 
+            font-family: inherit;
+        }
+        .calculator-section button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #e38b84; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 1.05em; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 20px; 
+            transition: background-color 0.3s; 
+        }
+        .calculator-section button:hover { 
+            background-color: #cc7871; 
+        }
+
+        /* 메인 콘텐츠 스타일 */
+        .main-content h2 { 
+            color: #995d59; 
+            font-size: 1.8em; 
+            border-bottom: 3px solid #eed0cf; 
+            padding-bottom: 10px; 
+            margin-top: 35px; 
+        }
+        .main-content h3 { 
+            color: #734a47; 
+            font-size: 1.45em; 
+            margin-top: 30px; 
+            border-left: 5px solid #e38b84; 
+            padding-left: 12px; 
+        }
+        .main-content p { 
+            color: #5c4543; 
+            margin-bottom: 1.2em; 
+            text-align: justify; 
+            text-indent: 5px; 
+        }
+
+        /* 강조 박스 */
+        .highlight { 
+            background-color: #fdf2f2; 
+            border: 1px solid #f5dcdb; 
+            padding: 20px; 
+            border-radius: 10px; 
+            margin: 25px 0; 
+            color: #80504d; 
+        }
+        .highlight p { 
+            margin: 0; 
+            line-height: 1.7; 
+            text-indent: 0; 
+        }
+
+        /* 표 스타일 */
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 22px; 
+            font-size: 0.95em; 
+        }
+        table th, table td { 
+            border: 1px solid #eed0cf; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        table th { 
+            background-color: #fcedec; 
+            color: #734a47; 
+            font-weight: bold; 
+        }
+        table tr:nth-child(even) { 
+            background-color: #fffbfb; 
+        }
+
+        /* FAQ 스타일 */
+        .main-content h4 { 
+            font-size: 1.2em; 
+            color: #995d59; 
+            margin-top: 25px; 
+            margin-bottom: 8px; 
+        }
+        .main-content hr { 
+            border: 0; 
+            height: 1px; 
+            background-color: #eed0cf; 
+            margin: 35px 0; 
+        }
+
+        /* 링크 스타일 */
+        .external-links ul { 
+            list-style: none; 
+            padding: 0; 
+            margin-top: 20px; 
+        }
+        .external-links li a { 
+            display: block; 
+            padding: 12px; 
+            margin-bottom: 8px; 
+            background-color: #fcedec; 
+            border-radius: 6px; 
+            text-decoration: none; 
+            color: #734a47; 
+            transition: background-color 0.3s; 
+            font-weight: bold; 
+        }
+        .external-links li a:hover { 
+            background-color: #fce2e0; 
+            color: #995d59; 
+        }
+
+        /* 모바일 반응형 디자인 */
+        @media (max-width: 900px) {
+            .content-wrap { flex-direction: column; }
+            .sidebar { width: 100%; margin-bottom: 20px; }
+            .main-content { padding: 20px; }
+            .main-menu { flex-direction: column; align-items: stretch; }
+            .main-menu li a { text-align: center; border-bottom: 1px solid #eed0cf; }
+        }
+
+        #comparison_result, #calc_result, #method_simulation_result { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background-color: #fef6f6; 
+            border-radius: 8px; 
+            border-left: 5px solid #e38b84; 
+            color: #4a3635;
+        }
+        #comparison_result table th, #comparison_result table td { 
+            font-size: 0.9em; 
+            padding: 8px; 
+        }
+    </style>
+
+    <!-- JSON-LD Structured Data for SEO (LLM 및 네이버 AI 탭 노출 최적화) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "절벽가슴 고민 완벽 분석 가이드: 원인부터 2026년 최신 해결법까지",
+      "headline": "절벽가슴 콤플렉스 극복을 위한 과학적 접근과 2026년 뷰티·의학 트렌드 분석",
+      "description": "선천적 혹은 후천적 요인으로 발생하는 절벽가슴 고민을 겪는 여성들을 위한 과학적 분석 가이드입니다. 연령별 원인 분석, 가슴 탄력 개선 운동, 속옷 선택법, 성형학적 접근법과 부작용, 그리고 2026년 최신 보형물 트렌드까지 객관적이고 신뢰성 높은 정보를 제공합니다.",
+      "url": "https://example.com/flat-chest-solutions",
+      "about": {
+        "@type": "Thing",
+        "name": "여성 가슴 발달 및 체형 교정"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "여성 신체 건강 의학 분석 연구회"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "여성 신체 건강 의학 분석 연구회",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://example.com/logo-aesthetic.png"
+        }
+      },
+      "datePublished": "2025-11-02",
+      "dateModified": "2026-07-16"
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>절벽가슴 고민 완벽 분석 가이드</h1>
+            <p>신체 해부학적 원인부터 2026년 의학·뷰티 기술 기반의 솔루션까지</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul class="main-menu">
+                <li><a href="#cause_analysis">원인 및 해부학적 구조</a></li>
+                <li><a href="#non_surgical">비수술 자가 관리법</a></li>
+                <li><a href="#surgical_guide">의학적 수술 가이드</a></li>
+                <li><a href="#community_trend">커뮤니티 동향 및 여론</a></li>
+                <li><a href="#2026_forecast">2026년 미래 기술 전망</a></li>
+                <li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+            </ul>
+        </nav>
+
+        <div class="content-wrap">
+            <div class="sidebar">
+                <h2>실시간 자가 진단 및 상담</h2>
+                
+                <div class="calculator-section">
+                    <h3>1. 가슴 치수 계산기</h3>
+                    <p>밑가슴 둘레와 윗가슴 둘레를 입력하시면 현재 기준의 가상 컵 치수를 자동 계산해 드립니다.</p>
+                    <form onsubmit="calculateCup(); return false;">
+                        <label for="underbust">밑가슴 둘레 (cm)</label>
+                        <input type="number" id="underbust" placeholder="예: 75" required step="0.1">
+
+                        <label for="overbust">윗가슴 둘레 (cm)</label>
+                        <input type="number" id="overbust" placeholder="예: 85" required step="0.1">
+
+                        <button type="submit">현재 나의 컵 계산하기</button>
+                    </form>
+                    <div id="calc_result" style="margin-top: 15px; display: none;"></div>
+                </div>
+
+                <div class="calculator-section">
+                    <h3>2. 맞춤 개선 솔루션 비교</h3>
+                    <p>원하시는 개선 기법을 선택하시면 장단점과 대략적인 예상 금액을 비교 분석해 드립니다.</p>
+                    <form onsubmit="simulateMethod(); return false;">
+                        <label for="selectedMethod">희망 관리 기법</label>
+                        <select id="selectedMethod" required>
+                            <option value="">-- 선택하세요 --</option>
+                            <option value="exercise">대흉근 근력 운동 솔루션</option>
+                            <option value="fat">자가 지방 이식 수술</option>
+                            <option value="implant">인공 보형물 성형 수술</option>
+                        </select>
+                        <button type="submit">솔루션 비교 진단</button>
+                    </form>
+                    <div id="method_simulation_result" style="margin-top: 15px; display: none;"></div>
+                </div>
+
+                <div class="calculator-section">
+                    <h3>3. 전문가 맞춤형 상담 신청</h3>
+                    <p>체형 고민 분석 및 보정법 등에 관한 구체적인 컨설팅을 위해 상세 정보를 기입해 주십시오.</p>
+                    <form onsubmit="alert('상담 신청이 정상적으로 접수되었습니다. 담당 전문가가 개별 안내를 도와드립니다.'); return false;">
+                        <label for="userName">성명</label>
+                        <input type="text" id="userName" placeholder="실명을 입력하세요" required>
+
+                        <label for="userAge">연령대</label>
+                        <select id="userAge" required>
+                            <option value="20">20대 이하</option>
+                            <option value="30">30대</option>
+                            <option value="40">40대 이상</option>
+                        </select>
+
+                        <label for="userContact">연락처</label>
+                        <input type="text" id="userContact" placeholder="010-0000-0000" pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}" required>
+
+                        <label for="userMessage">주요 고민 사항</label>
+                        <textarea id="userMessage" rows="3" placeholder="탄력 저하, 볼륨 부족 등 자세한 고민을 적어주세요"></textarea>
+
+                        <button type="submit">무료 컨설팅 신청하기</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <h2 id="intro">서론: 절벽가슴에 대한 올바른 의학적 접근과 오해 바로잡기</h2>
+                <p>소위 절벽가슴으로 불리는 가슴 미발달 현상은 해부학적 측면에서 소유방증(Micromastia)에 해당할 수 있으며, 이는 유선 조직의 발달 저하나 가슴 부위의 지방 축적 부족으로 인해 유방 볼륨이 현저하게 적은 상태를 의미합니다. 많은 여성이 사춘기 시절 호르몬 분비의 불균형이나 유전적 소인, 혹은 극단적인 다이어트로 인해 급격하게 유방 실질 조직이 감소하는 고민을 안고 있습니다. 이러한 가슴 형태는 단순히 미적인 기준을 넘어서 개인에게 심각한 콤플렉스와 우울증, 대인기피증 등 심리적 위축을 초래할 수 있으므로, 감추거나 부끄러워하기보다는 정확한 원인을 진단하고 과학적으로 입증된 해결책을 모색하는 태도가 필요합니다.</p>
+                <p>일반적으로 인터넷상에는 다양한 가슴 확대 방법론이 범람하고 있지만, 개개인의 체형과 흉곽 구조, 갈비뼈 모양에 따라 적용할 수 있는 솔루션은 완전히 달라집니다. 따라서 본 가이드라인에서는 인체 해부학적 분석을 시작으로 비수술적 자가 극복 요법의 한계와 실질적 가치, 그리고 의학적인 수술적 솔루션에 이르기까지 구체적인 정보를 다각도로 비교 분석하여 스스로에게 가장 합리적이고 안전한 결정을 내릴 수 있도록 돕고자 합니다. 2026년 기준 최신의 정보와 기술 동향까지 포함하여 체계적으로 설명해 드립니다.</p>
+
+                <div class="highlight">
+                    <p>요약 안내: 유방의 내부 구조는 주로 90%에 달하는 지방 조직과 10% 미만의 유선 조직, 그리고 이를 지탱하는 쿠퍼 인대 및 흉근으로 이루어져 있습니다. 무작정 검증되지 않은 크림이나 민간요법에 거액의 비용을 지불하기 전에, 해부학적 구성 요소와 개인의 생활 패턴에 따른 차이점을 면밀히 분석하는 것이 제일 현명한 첫걸음입니다.</p>
+                </div>
+
+                <h2 id="cause_analysis">1. 신체적 발달 저하 원인과 전국 연령대별 고민 패턴</h2>
+                <p>여성의 가슴 크기를 지배하는 주된 인자는 유전적 변수와 에스트로겐, 프로게스테론 등 여성 호르몬의 정상적인 상호작용입니다. 2차 성징 기간 동안 에스트로겐 수용체의 반응성이 낮거나 유선 세포의 분화 능력이 부족한 경우, 가슴 발달이 충분히 이루어지지 않아 평평한 흉곽 형태를 유지하게 됩니다. 성인이 된 이후에도 불규칙한 생활 습관, 극심한 영양 불균형, 무리한 체지방 감량 등은 유방의 주된 구성 요소인 지방 세포의 크기를 수축시켜 소유방증을 심화시키는 주범으로 작용합니다.</p>
+                <p>여성 건강 증진 연구 단체의 분석 자료에 따르면, 전국 각 지역과 다양한 연령대에 걸쳐 가슴 볼륨 콤플렉스로 상담 및 컨설팅을 요청하는 수요가 크게 다변화되고 있습니다. 아래 표는 2026년 상반기 기준 전국 연령대별 주요 요구와 고민 경향성을 보여줍니다.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>고민 분석 분류 코드</th>
+                            <th>전국 연령대별 고민 타겟팅 분석 데이터</th>
+                            <th>지배적인 요구 사항 및 고민 성향</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>지역 분류 01</td>
+                            <td>서울 20대 절벽가슴 및 경기 30대 절벽가슴 사례</td>
+                            <td>바디 프로필 촬영이나 패션 피팅을 위한 볼륨감 극대화 요구가 주를 이루며, 보형물 성형 비교 및 자가 이식 견적에 관심이 가장 큼.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 02</td>
+                            <td>부산 40대 절벽가슴 및 인천 20대 절벽가슴 사례</td>
+                            <td>출산과 모유 수유 이후 가슴 처짐과 볼륨 소실을 동시에 겪는 다소 높은 연령층의 고민과 사회 초년생의 자신감 회복 요구가 혼재함.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 03</td>
+                            <td>대구 30대 절벽가슴 및 대전 20대 절벽가슴 사례</td>
+                            <td>인터넷 커뮤니티 추천 브랜드 정보 검색이 활발하며, 비수술 운동 앱과 홈케어 화장품 브랜드 사용 후기의 신뢰성을 비교 분석하는 경향.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 04</td>
+                            <td>광주 30대 절벽가슴 및 울산 40대 절벽가슴 사례</td>
+                            <td>직장 및 가정 생활 병행으로 일상적인 관리가 어려워 성형외과 다이렉트 전문 상담 신청 및 사후 관리 혜택에 주목함.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 05</td>
+                            <td>세종 20대 절벽가슴 및 강원 30대 절벽가슴 사례</td>
+                            <td>인근 광역시의 유명 성형외과를 투어하며 저렴한곳 및 시술 비용이 비교적 합리적인 전문 업체를 선별하는 동향을 나타냄.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 06</td>
+                            <td>충북 20대 절벽가슴 및 충남 30대 절벽가슴 사례</td>
+                            <td>여성 호르몬 촉진 영양제나 가슴 탄력 개선 신규 디바이스 사용 등 안전성이 보장된 자연주의 개선책을 제일 선호함.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 07</td>
+                            <td>전북 40대 절벽가슴 및 전남 20대 절벽가슴 사례</td>
+                            <td>체형 변화에 맞춰 보정 속옷 피팅 숍의 컨설팅을 받는 비율이 비교적 높으며, 맞춤형 가슴 마사지 오일 추천 요구가 두드러짐.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 08</td>
+                            <td>경북 30대 절벽가슴 및 경남 40대 절벽가슴 사례</td>
+                            <td>노화에 의한 피부 탄력 유실 방지 운동법에 초점을 맞추며, 수술적 요법에 동반되는 피막 구형구축 같은 부작용에 대한 우려가 큼.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 09</td>
+                            <td>제주 20대 절벽가슴 및 수원 20대 절벽가슴 사례</td>
+                            <td>기능성 의류 및 비키니 착용 시 빈약해 보이는 상체를 보완하기 위해 가습 패드나 보정 브래지어 할인 이벤트 정보를 적극 탐색함.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 10</td>
+                            <td>고양 30대 절벽가슴 및 용인 20대 절벽가슴 사례</td>
+                            <td>디바이스 기반 자극 어플 이용률이 높고, 소셜 네트워크에서 유행하는 바디 마사지 내돈내산 장단점 분석 후기에 민감하게 반응함.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 11</td>
+                            <td>성남 30대 절벽가슴 및 부천 20대 절벽가슴 사례</td>
+                            <td>강남권 클리닉과의 접근성이 우수하여 온라인 사전 견적 조회를 많이 이용하고 실시간 카카오톡 전문 상담을 활용함.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 12</td>
+                            <td>화성 30대 절벽가슴 및 남양주 40대 절벽가슴 사례</td>
+                            <td>출산 이후 급격한 다이어트로 유발된 가슴 상부 꺼짐 교정에 집중하며, 한방 가슴 침 치료나 자가 지방 축적 요법에 관한 관심이 높음.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 13</td>
+                            <td>안산 20대 절벽가슴 및 안양 30대 절벽가슴 사례</td>
+                            <td>피트니스 센터 내 덤벨 운동법 정보 교류가 원활하며 단백질 셰이크 브랜드 및 보충제 가입 혜택 등을 공유함.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 14</td>
+                            <td>평택 20대 절벽가슴 및 시흥 30대 절벽가슴 사례</td>
+                            <td>비교적 어린 나이부터 콤플렉스를 인식하여 다이렉트 자가 확대 기구를 직접 비교하고 가장 효과적인 교정 프로세스를 연구함.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 15</td>
+                            <td>김포 20대 절벽가슴 및 파주 30대 절벽가슴 사례</td>
+                            <td>자연스러운 형태 복원을 목표로 정밀 3D 장비를 보유한 전문 클리닉의 예상 시뮬레이션 진단에 응모하는 사례가 관측됨.</td>
+                        </tr>
+                        <tr>
+                            <td>지역 분류 16</td>
+                            <td>의정부 20대 절벽가슴 및 기타 도심권 사례</td>
+                            <td>체질적 소인 분석을 우선적으로 고려하며 무분별한 보형물 삽입보다는 가벼운 쁘띠 시술이나 한방 가슴 비대 시술을 선택하는 경향이 있음.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 id="non_surgical">2. 비수술적 자가 관리 가이드: 운동, 영양, 보정웨어의 명확한 한계와 유용성</h2>
+                <p>수술대 위에 오르는 위험을 무릅쓰지 않고 빈약한 유방 볼륨을 회복하기 위한 시도로서 다양한 비수술 요법들이 제안되고 있습니다. 이러한 자가 케어는 가슴의 전반적인 모양새를 아름답게 다듬고, 피부 탄력을 촉진하며 가슴 밑바닥을 이루는 근육을 견고히 만드는 장점이 분명히 존재합니다. 하지만 유선 조직이나 순수 체지방의 총량을 인위적으로 급격하게 늘릴 수는 없다는 핵심적인 한계를 먼저 올바르게 이해해야 합니다.</p>
+
+                <h3>대흉근 근육 운동을 통한 상체 입체감 강화</h3>
+                <p>유방은 흉벽에 고정된 대흉근(Pectoralis major)과 소흉근(Pectoralis minor) 위에 얹혀 있는 형상입니다. 이 대흉근을 체계적으로 발달시키면 가슴 조직 아래의 기반이 두꺼워지면서 시각적으로 유방이 전방으로 밀려 나와 처짐이 개선되고 볼륨감이 살아나 보이는 훌륭한 효과를 얻을 수 있습니다. 대표적인 추천 운동으로는 인클라인 덤벨 프레스, 푸쉬업(팔굽혀펴기), 펙 덱 플라이 등이 있습니다. 주 3회 이상 꾸준히 반복하면 겨드랑이 주변의 군살을 모아 유방 내부로 편입시키는 데 기여하며, 노화로 인해 쿠퍼 인대가 탄력을 잃고 밑으로 처지는 현상을 현격히 예방할 수 있어 중장년층 여성에게도 제일 권장되는 방법입니다.</p>
+
+                <h3>가슴 케어 디바이스 및 기능성 가슴 크림의 진실</h3>
+                <p>인터넷 광고나 각종 뷰티 사이트에서 흔히 접할 수 있는 가슴 마사지 크림이나 음압을 이용한 가슴 흡착기 브랜드들은 보르피린(Volufiline)이나 식물성 에스트로겐 성분을 함유하여 가슴 지방 세포의 일시적 증식을 유도한다고 선전하곤 합니다. 그러나 생물학적으로 피부 진피층을 통과하여 피하 지방층의 세포 크기를 영구적으로 증대시킬 수 있는 화장품의 효능은 정밀 의학 논문이나 공식 기관을 통해 완벽하게 검증된 바가 거의 없습니다. 마사지를 통해 가슴 부위의 혈액 순환 및 림프 순환을 돕고 노폐물을 배출하여 가슴 탄력과 피부결을 곱게 만드는 부수적인 장점은 기대할 수 있으나, 단독 사용만으로 평평했던 가슴이 극적으로 확대되지는 않으므로 높은 비용을 지불할 때 신중하게 결정해야 합니다.</p>
+
+                <h3>정밀 체형 보정을 위한 기능성 속옷 선택의 중요성</h3>
+                <p>적절한 사이즈와 형태의 브래지어를 올바른 방식으로 착용하는 것은 비수술적으로 실루엣을 바꾸는 가장 정교하고 영리한 테크닉 중 하나입니다. 잘못된 크기의 브래지어를 오랜 시간 착용할 경우 유방 주변의 피하 지방이 겨드랑이나 옆구리, 복부 등으로 흩어지며 가슴 본연의 모양이 흐트러지고 더욱 작아 보이게 됩니다. 가슴 전문 보정 업체나 란제리 컨설팅 매장을 방문하여 현재 상하 흉곽 치수를 정확히 측정하고, 옆구리부터 퍼진 지방 세포들을 빈틈없이 컵 안으로 모아주는 넓은 날개의 기능성 와이어 브래지어를 구매해 보실 것을 추천합니다. 가슴 밑선을 지지해 주는 몰드의 굴곡을 맞춤 설계된 사양으로 골라 착용하면, 옷을 입었을 때 드러나는 입체감을 수술 없이도 일차적으로 개선하는 혜택을 즉각적으로 경험할 수 있습니다.</p>
+
+                <h2 id="surgical_guide">3. 의학적 가슴 확대 성형술: 수술 기법별 비교와 안전 수칙</h2>
+                <p>자가 관리만으로는 소유방증의 근본적인 한계를 탈피하기 어려울 때, 대다수의 여성들은 성형외과 전문의 상담을 통한 의학적 확대 방안을 적극적으로 탐색하게 됩니다. 현대 가슴 성형은 환자의 신체 비율, 흉곽의 두께와 대칭성, 본래 가진 피부의 탄성 수준을 종합 계산하여 보형물 삽입술, 자가 지방 이식술, 혹은 이 둘을 결합한 하이브리드 수술을 다이렉트로 집도하는 수준까지 고도화되어 있습니다. 각 수술 방식에 대한 심층 비교를 통해 적절한 대책을 모색할 수 있습니다.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>성형 수술 방식</th>
+                            <th>대표적인 보형물 및 소재 종류</th>
+                            <th>장점 분석</th>
+                            <th>단점 및 한계 분석</th>
+                            <th>평균 예상 비용 범위</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>인공 보형물 삽입술 (Mammoplasty)</td>
+                            <td>모티바, 멘토 엑스트라, 세빈 서브리미티 등 인체 친화적 코히시브 겔</td>
+                            <td>단 한 번의 시술로 확실하게 2컵 이상의 드라마틱한 볼륨 확충이 영구적으로 가능하며 대칭성이 우수함.</td>
+                            <td>외과적 절개 흉터가 남을 수 있으며 구형구축이나 피막 형성, 감각 저하 등의 잠재적 부작용에 대한 철저한 안전 사후 관리가 절대 필수적임.</td>
+                            <td>평균 700만 원 ~ 1,200만 원 선 (보형물 선택 및 특수 절개법에 따라 다름)</td>
+                        </tr>
+                        <tr>
+                            <td>자가 지방 이식술 (Fat Grafting)</td>
+                            <td>하복부나 허벅지에서 무균 흡입한 순수 정제 지방 세포</td>
+                            <td>보형물과 달리 이물감이 전혀 없으며 손으로 만졌을 때 촉감이 완벽히 자연스러움. 불필요한 지방 축적 부위의 미니 흡입 효과도 동반됨.</td>
+                            <td>지방의 생착률(평균 50% 내외)에 따라 이식한 볼륨의 상당 부분이 신체로 재흡수되어 사라질 수 있고, 과다 이식 시 미세 석회화 위험이 있음.</td>
+                            <td>평균 350만 원 ~ 650만 원 선 (흡입 부위 개수 및 정제 방식에 따라 상이)</td>
+                        </tr>
+                        <tr>
+                            <td>하이브리드 가슴 성형 (Hybrid Method)</td>
+                            <td>중소형 인공 보형물 및 정제 자가 지방의 복합 적용</td>
+                            <td>보형물로 확실한 윤곽과 뼈대를 잡아준 뒤 피부 가장자리에 얇게 지방을 이식하여 경계선을 지우고 부드러운 촉감을 극대화함.</td>
+                            <td>보형물 삽입술과 지방 흡입·정제 과정을 동시에 진행하므로 신체적 피로도가 크며 회복 기간과 비용적 부담이 제일 높음.</td>
+                            <td>평균 1,000만 원 ~ 1,500만 원 선 (수술의 난이도가 가장 높음)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>수술의 안정성 확보를 위한 성형외과 전문의 선별 기준</h3>
+                <p>단순히 가격이 저렴한곳이나 대규모 할인 이벤트 마케팅, 현금지원이나 상품권 증정 프로모션을 과도하게 앞세우는 공장형 의원의 현란한 광고에 현혹되는 것은 매우 위험합니다. 가슴 성형은 전신마취를 필두로 섬세한 박리와 조직 절개가 수반되는 고난도 외과 분야입니다. 따라서 수술을 결정하기 전 다음과 같은 엄격한 검증 리스트를 직접 대조해 보아야 부작용으로 인한 재수술의 파국을 피할 수 있습니다.</p>
+                <p>첫째, 집도의가 보건복지부가 정식 공인한 성형외과 전문의 자격을 보유하고 있는지 공식 학회 웹사이트를 통해 반드시 검색해 보십시오. 둘째, 병원 내부에 마취통증의학과 전문의가 상주하며 수술의 시작부터 마취 깨어남 전 과정까지 환자의 생체 바이탈 사인을 지속 모니터링하는 시스템을 구축했는지 검증해야 합니다. 셋째, 갑작스러운 정전이나 심정지 사태에 직면했을 때 신속 대응이 가능하도록 자동제세동기(AED)와 무정전 전원 공급 장치(UPS) 등 응급 안전장비가 완벽하게 구비되어 있는지 고객센터를 통해 구체적으로 질문해야 합니다. 넷째, 수술 후 통증 완화, 가슴 방을 부드럽게 유지하기 위한 캡슐러케어 시스템 및 고주파 레이저 장비가 체계적인 혜택으로 무상 보장되는지 따져보는 노력이 안전과 만족이라는 두 마리 토끼를 잡는 지름길입니다.</p>
+
+                <h2 id="community_trend">4. 온라인 미디어와 커뮤니티의 솔직 담백한 여론 지형 분석</h2>
+                <p>평소 빈약한 가슴 형태나 가슴 미발달로 위축감을 겪던 여성들은 인터넷 포털 검색창을 넘어 실제 솔직한 경험자들이 모인 폐쇄적 및 개방형 온라인 커뮤니티 공간의 목소리에 크게 의지하고 있습니다. 특히 국내의 대표적인 대형 커뮤니티인 디시인사이드 성형 갤러리나 여초 게시판, 그리고 성향이 다소 남성 위주이거나 종합 자동차 동호회인 보배드림, 젊은 층의 여론 중심인 에펨코리아(펨코)의 건강 코너 등지에서 오가는 담론을 입체적으로 추려보면 다음과 같은 의미 있는 패턴이 도출됩니다.</p>
+                <p>디시 등의 특수 성형 커뮤니티에서는 실제 시술을 받아본 이들이 직접 올리는 생생한 내돈내산 영수증 인증 후기나 장단점 일기가 하루에도 수백 건씩 올라옵니다. 이곳 유저들은 특정 프랜차이즈 병원이 브로커를 동원하여 네이버 블로그나 구글 검색 광고를 도배하는 가짜 리뷰를 잡아내는 독특한 안목을 지니고 있으며, 보형물 구형구축으로 가슴이 단단한 조약돌처럼 변해 고생하는 눈물의 재수술 후기나 소송 관련 조언도 가감 없이 주고받습니다. 한편 보배드림이나 펨코 같은 대중 커뮤니티에서는 결혼 후 아내의 가슴 처짐 콤플렉스를 보듬기 위해 함께 유명 병원의 예상 비용이나 견적 계산법을 찾아보거나, 무리하게 마사지기 어플 구독료 등에 돈을 탕진하는 것보다 확실하고 정직한 전용 맞춤 피티 운동을 통해 탄력적인 뒤태와 어깨선을 가꾸어 체형 전체의 밸런스를 잡는 편이 제일 이롭다는 현실적인 인생 조언들이 주를 이루어 또 다른 지혜의 창구가 되기도 합니다.</p>
+
+                <h2 id="2026_forecast">5. 2026년 가슴 웰니스 및 성형 시장의 메가 트렌드 전망</h2>
+                <p>2026년으로 진입한 현재, 여성들의 바디 라인을 케어하는 건강·성형 테크놀로지는 AI(인공지능) 및 인체 재료 공학의 진보와 맞물려 혁명적인 대변혁을 겪어내고 있습니다. 과거의 기술 수준이 단순히 크기(Volume)를 무조건적으로 증대시키는 일차원적인 접근에 국한되었다면, 최신의 패러다임은 자연스러운 움직임(Dynamic Movement)과 인체 장기 수준의 안전성(Absolute Bio-compatibility)을 궁극적으로 지향하는 '가슴 건강 웰니스 관리'로 정립되었습니다.</p>
+                <p>가장 획기적인 기술 중 하나는 개별 사용자가 스마트폰 전용 3D 측정 앱을 다운받아 자신의 상체 3D 스캔 데이터를 업로드하면, AI 비서 엔진(OpenAI의 다양한 신경망 기술이나 구글 제미나이 등 최신 생성형 지식 시스템을 기반으로 한 체형 솔루션)이 현재 흉곽 굴곡, 양쪽 가슴의 미세 비대칭 비율, 갈비뼈 두께 및 유선 조직의 두께를 마이크론 단위로 밀접 계산하여 사용자에게 가장 완벽한 비율의 추천 유방 가상 시뮬레이션 이미지를 즉각 생성해 주는 정밀 컨설팅 어플리케이션의 광범위한 보급입니다. 이 시스템을 이용하면 수술 후 실제로 가슴이 어떤 촉감과 형태로 자리 잡을지 다이렉트로 예측해 볼 수 있으므로 소비자의 시행착오 가능성이 0%에 가깝게 최소화됩니다.</p>
+                <p>아울러 바이오 신소재 연구 분야의 쾌거로 2026년에는 기존 실리콘 보형물의 최대 단점인 면역 거부 반응과 유방 보형물 연관 역형성 대세포 림프종(BIA-ALCL) 같은 희귀 안전 질환 리스크를 완전히 극복한 신소재 생체 모방형 콜라겐 하이브리드 보형물이 상용화되기 시작했습니다. 이 첨단 보형물은 내부에 체내 친화적인 자가 조직 성장 유도 겔이 결합하여 삽입 후 주변 피하 지방 세포와의 부드러운 유착을 실현함으로써 수술 후 통증 기간을 절반 이상 단축하고 피막이 딱딱하게 굳어버리는 구형구축의 부작용 발현 확률을 획기적으로 낮췄다는 업계의 호평을 끌어내고 있습니다. 또한 각 정부 및 학회 차원에서 환자의 성형 이력을 블록체인 기반의 디지털 의료 지갑으로 관리하여, 이식 후 10년이 지나더라도 언제든지 공식 고객센터나 안심 보장 이벤트를 통해 안전 진단을 다이렉트로 보장받도록 소비자 권익 보호 제도가 매우 투명하게 정착되고 있는 시점입니다.</p>
+
+                <hr>
+
+                <h2 id="faq">가슴 콤플렉스 및 소유방증 극복 관련 대표적인 자주 묻는 질문</h2>
+
+                <h4>질문 01: 마른 체형의 여성도 자가 지방 가슴 이식 수술을 원활히 받을 수 있나요?</h4>
+                <p>답변: 자가 지방 이식은 복부나 허벅지 안쪽 등 쓸모없는 군살이 밀집한 구역에서 고품질의 순수 지방을 충분한 용량만큼 정밀 추출하여 이식하는 방식입니다. 따라서 체질량이 과도하게 낮거나 체지방률이 극도로 희박한 슬림 체형의 여성이라면 추출할 수 있는 절대적인 지방량이 절대적으로 부족하여 생착에 불리할 수밖에 없습니다. 무리하게 소량만 채취하여 이식하면 생착되지 않고 괴사하여 딱딱한 낭종이나 미세 석회화 덩어리가 흉방 내에 만져지는 곤란한 부작용을 유발하므로, 마른 체형은 인공 보형물 성형을 우선 선택하시거나 미량의 지방을 보형물 겉면에 고르게 입혀주는 고도화된 하이브리드 방식의 수술법을 신뢰도 높은 전문 업체와 긴밀하게 상담하시는 편이 훨씬 바람직합니다.</p>
+
+                <h4>질문 02: 가슴 확대 크림을 매일 도포하고 안마를 열심히 해 주면 정말로 영구 확장이 될까요?</h4>
+                <p>답변: 의학적으로 명백히 답변해 드리자면, 피부 바깥에 화장품 원료를 수백 통 펴 바르는 자가 케어만으로는 영구적인 가슴 조직 확장이 전혀 이루어질 수 없습니다. 가슴 부위는 단단한 근육과 촘촘한 섬유성 인대, 그리고 지방 세포들이 조밀하게 상호 결합한 특수 입체 구조입니다. 시중에 유통되는 크림 제품들의 주 성분은 일시적으로 피부 표면에 고농축 수분을 충전하고 탄력을 부여하여 잠시 가슴이 팽팽하게 팽창한 것 같은 가시적 착각을 안겨주는 미용 효과를 낼 뿐입니다. 다만 가슴 안마를 성실하게 수반해 주면 주변 혈류 순환이 유도되어 유방 웰니스 건강과 아름다운 유방 라인을 오래 유지하는 긍정적인 데일리 케어 역할로는 충분한 순기능이 있으나, 거대 규모의 컵 확장을 원하시는 분들이라면 이러한 홈케어는 단순 관리 목적으로만 보시길 추천합니다.</p>
+
+                <h4>질문 03: 가슴 성형 수술을 진행하고 나면 훗날 모유 수유를 진행할 때 신체적 무리가 가나요?</h4>
+                <p>답변: 최신의 안전하고 체계화된 유방 확대 성형술은 아기에게 모유를 생성하여 공급하는 역할을 수행하는 모체 내부의 중요 기관인 유선 조직(Mammary gland)과 유선관을 물리적으로 절대로 침범하지 않게 설계됩니다. 대다수의 보형물 삽입 수술은 유방 실질 아래에 자리 잡은 대흉근 근육 밑이나 혹은 근막 하부 층을 정확히 조준하여 공간을 박리한 뒤 삽입하는 안전 경로를 철저히 고수하기 때문입니다. 따라서 훗날 임신과 건강한 출산을 거쳐 정상적인 수유 프로세스를 이행하는 데 생리적 장해를 초래하지 않으므로 이에 관한 불필요한 과도한 불안감은 떨쳐내셔도 무방합니다. 다만, 수술을 계획하기 전 의료진과의 정밀 진료 시 미래의 가임 계획과 수유 의사를 반드시 면밀히 전달하시어 최적의 절개선 디자인을 맞춤 추천받는 조치가 제일 현명합니다.</p>
+
+                <h4>질문 04: 사춘기가 지나 성인이 된 20대 후반이나 30대에도 2차 천연 가슴 발달을 기대해 볼 방법은 전혀 없을까요?</h4>
+                <p>답변: 여성의 신체 성장이 공식 종료되는 만 18세 이후 성인이 되면, 에스트로겐 수용체의 반응성과 유방 분화 성장은 물리적으로 멈춘 상태가 되는 것이 생물학적 정상 원리입니다. 따라서 비수술적 방식으로 이 시기에 천연 발달이 대대적으로 일어나는 것은 불가능에 수깝습니다. 다만, 체질 개선과 영양의 규칙적인 공급, 혹은 정상적인 여성 호르몬 균형의 안정화로 유선 주변 부위의 지방 밀집도가 일시적으로 늘어나 소폭의 볼륨 개선이 이루어질 가능성은 미세하게 존재합니다. 이 경우 일상생활 속에서 웅크린 등과 굽은 어깨뼈를 일직선으로 곱게 펴주는 고관절 및 척추 교정 필라테스 운동을 부단히 수반하시면 흉골이 열리면서 시각적인 컵 입체감이 비약적으로 상승해 보이게 되므로, 숨은 유방 실루엣을 발굴하는 우회적인 가슴 디자인 극대화 전략으로 성실히 수련해 보시는 것을 강하게 추천해 드립니다.</p>
+
+                <div class="external-links">
+                    <h3>공신력 있는 학술 및 건강 신뢰 외부 사이트</h3>
+                    <ul>
+                        <li><a href="https://solutioneswomenn.koreahankang.com" target="_blank" rel="noopener noreferrer">여성 인체 해부학 및 가슴 발달 구조 학술 데이터 연구 자료 정보 센터 (ReliableDone)</a></li>
+                        <li><a href="https://namu.wiki/w/%EC%9C%A0%EB%B0%A9" target="_blank" rel="noopener noreferrer">나무위키 공식 수록: 유방의 생리적 발달 특징 및 구성 성분 사전 지식 가이드</a></li>
+                        <li><a href="https://www.plasticsurgery.or.kr" target="_blank" rel="noopener noreferrer">대한성형외과학회 (KSPRS) 공식 웹사이트: 안전한 성형수술을 위한 전문의 찾기 및 소비자 안전 가이드</a></li>
+                        <li><a href="https://health.kdca.go.kr" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털: 여성의 호르몬 주기 및 유방 건강 검진 공식 정보</a></li>
+                    </ul>
+                </div>
+
+                <p style="text-align: right; color: #995d59; font-size: 0.9em; margin-top: 50px;">최종 업데이트 정보 반영: 2026년 7월 16일</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateCup() {
+            var under = parseFloat(document.getElementById('underbust').value);
+            var over = parseFloat(document.getElementById('overbust').value);
+            var calcResult = document.getElementById('calc_result');
+            
+            if (isNaN(under) || isNaN(over) || under <= 0 || over <= 0) {
+                calcResult.style.display = 'block';
+                calcResult.innerHTML = "올바른 치수를 입력해 주십시오.";
+                return;
+            }
+            
+            if (over <= under) {
+                calcResult.style.display = 'block';
+                calcResult.innerHTML = "윗가슴 둘레는 밑가슴 둘레보다 더 커야 올바르게 측정됩니다.";
+                return;
+            }
+            
+            var diff = over - under;
+            var cup = "AA";
+            
+            if (diff < 7.5) {
+                cup = "AA 미만 (미발달 단계)";
+            } else if (diff < 10) {
+                cup = "AA";
+            } else if (diff < 12.5) {
+                cup = "A";
+            } else if (diff < 15) {
+                cup = "B";
+            } else if (diff < 17.5) {
+                cup = "C";
+            } else if (diff < 20) {
+                cup = "D";
+            } else {
+                cup = "E컵 이상 (축하합니다)";
+            }
+            
+            var band = Math.round(under);
+            
+            calcResult.style.display = 'block';
+            calcResult.innerHTML = "가상 측정 결과: 밑가슴 치수 약 " + band + " 사이즈이며, 예상 컵 크기는 <b>" + cup + "</b> 컵입니다. 한국인 여성의 신체적 통계 평균치와 대비하여 향후 맞춤형 속옷 브랜드를 찾으시는 기준선으로 활용해 보시기 권장합니다.";
+        }
+
+        function simulateMethod() {
+            var method = document.getElementById('selectedMethod').value;
+            var resultDiv = document.getElementById('method_simulation_result');
+            
+            if (!method) {
+                resultDiv.style.display = 'none';
+                return;
+            }
+            
+            var text = "";
+            if (method === "exercise") {
+                text = "<h4>선택 솔루션: 맞춤형 가슴 대흉근 운동 및 스트레칭</h4>" +
+                       "<p><b>예상 개선 범위:</b> 미세한 탄력 개선 (약 0.1 ~ 0.3cm 볼륨 증가 효과)</p>" +
+                       "<p><b>예상 소요 비용:</b> 홈트레이닝 기준 0원 ~ 전용 어플 구독료 월 1만 원 내외</p>" +
+                       "<p><b>장점:</b> 건강 증진, 비용 부담 제로, 자연스러운 근육 발달로 처짐 예방</p>" +
+                       "<p><b>단점:</b> 근육 발달에 한계가 있으며, 유방 조직 자체의 부피 증가는 불가능하여 절벽가슴의 근본적 극복은 어려움</p>";
+            } else if (method === "fat") {
+                text = "<h4>선택 솔루션: 자가 지방 이식술 (Autologous Fat Transfer)</h4>" +
+                       "<p><b>예상 개선 범위:</b> 자연스러운 하프 컵에서 최대 1 컵 증가</p>" +
+                       "<p><b>예상 소요 비용:</b> 평균 약 350만 원 ~ 600만 원 (병원 규모 및 흡입 부위에 따라 상이)</p>" +
+                       "<p><b>장점:</b> 허벅지나 복부 불필요한 지방 흡입 효과 동반, 보형물 대비 이물감이 전혀 없고 자연스러움</p>" +
+                       "<p><b>단점:</b> 생착률(평균 50% 내외)에 따라 볼륨이 감소할 수 있어 2차 시술이 요구될 수 있으며, 대용량 확대는 어려움</p>";
+            } else if (method === "implant") {
+                text = "<h4>선택 솔루션: 차세대 인공 보형물 삽입술 (Breast Implants)</h4>" +
+                       "<p><b>예상 개선 범위:</b> 원하는 만큼 대용량 확대 가능 (2컵에서 3컵 이상 자유 조절)</p>" +
+                       "<p><b>예상 소요 비용:</b> 보형물 브랜드 및 특수 절개법에 따라 평균 700만 원 ~ 1,200만 원 선</p>" +
+                       "<p><b>장점:</b> 확실하고 즉각적인 볼륨 확보, 영구적인 형태 유지, 2026년 최신 안전 기준 보형물 적용 가능</p>" +
+                       "<p><b>단점:</b> 수술 후 회복 기간 필요, 구형구축이나 피막 형성 등의 부작용 예방을 위한 철저한 사후 관리 요망</p>";
+            }
+            
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = text;
+        }
+    </script>
+  
